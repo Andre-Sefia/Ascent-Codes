@@ -4,14 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Ascent</title>
+    
+    <!-- Open Graph / Link Preview Tags -->
+    <meta property="og:title" content="The Ascent — Chapter IV" />
+    <meta property="og:description" content="A new expression of The Ascent experience. One space. Many identities. Elevated sound. Lagos, prepare to ascend." />
+    <meta property="og:url" content="https://yourwebsite.com/" />
+    <meta property="og:image" content="https://res.cloudinary.com/dat67gcxl/image/upload/v1797251529/hero-landscape_z11mrv.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:type" content="website" />
 
     <style>
+        /* Strictly hide home initially to prevent peeking */
         .home { display: none; }
         .loadingStage { display: none; }
     </style>
 
     <audio id="bg-music" loop autoplay muted preload="auto">
-        <source src="https://res.cloudinary.com/dat67gcxl/video/upload/v1791886212/music-bg_whfn1x.m4a" type="audio/mp4">
+        <source src="https://res.cloudinary.com/dat67gcxl/video/upload/v1782605233/The_Ascent_Background_Audio_xgxqey.m4a" type="audio/mp4">
     </audio>
 
     <link rel="stylesheet" href="syntax.css">
@@ -25,44 +35,28 @@
         <p>Tap to Ascend</p>
     </div>
 
-    <!-- LOADING STAGE 1 — fullscreen video -->
+    <!-- LOADING STAGE 1: flickering Chapter IV -->
     <div class="loadingStage" id="loadingStage1">
-        <video src="https://res.cloudinary.com/dat67gcxl/video/upload/v1791886210/loading-1_icnz3h.mp4" playsinline preload="auto" class="loadingVideo" id="loadingVideo1"></video>
+        <div class="chapterWrap" id="chapterWrap">
+            <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1797251502/chapter-iv_gmzxcw.png" alt="Chapter IV" class="chapter-image" id="chapterImage">
+        </div>
     </div>
 
-    <!-- LOADING STAGE 2 — video background + spinner -->
+    <!-- LOADING STAGE 2: Ascending loader -->
     <div class="loadingStage" id="loadingStage2">
-        <video src="https://res.cloudinary.com/dat67gcxl/video/upload/v1791886210/loading-2_tvgbem.mp4" muted playsinline preload="auto" class="loadingVideo loadingBg" id="loadingVideo2"></video>
-        <div class="loadingOverlay">
-            <div class="shadow">
-                <div class="load"></div>
-                <span>Chapter III</span>
-            </div>
+        <div class="ascendLoader">
+            <div class="ascentLine"></div>
+            <span class="ascendText">ASCENDING</span>
         </div>
     </div>
 
     <!-- FRONT PAGE -->
     <div class="home" id="home">
         <div class="cover">
-            <video autoplay muted loop playsinline class="backgroundClip">
-                <source src="https://res.cloudinary.com/dat67gcxl/video/upload/v1791886214/hero-bg_naaeyj.mp4">
-            </video>
-
-            <video autoplay muted loop playsinline class="backgroundClipMobile">
-                <source src="https://res.cloudinary.com/dat67gcxl/video/upload/v1791886214/hero-bg_naaeyj.mp4">
-            </video>
-
-            <!-- FLIP CARD -->
-            <div class="logo">
-                <div class="cardFlip" id="logoCard">
-                    <div class="cardFace cardFront">
-                        <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1791886209/card-question_efl6cm.png" alt="?">
-                    </div>
-                    <div class="cardFace cardBack">
-                        <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1791886208/ascent-logo_gvrpea.png" alt="The Ascent">
-                    </div>
-                </div>
-            </div>
+            <picture>
+                <source media="(orientation: portrait)" srcset="https://res.cloudinary.com/dat67gcxl/image/upload/v1797251513/hero-portrait_a75ep2.jpg">
+                <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1797251529/hero-landscape_z11mrv.jpg" alt="The Ascent" class="heroBg">
+            </picture>
 
             <div class="scroll">
                 <i class="fa-solid fa-angles-down"></i>
@@ -71,101 +65,83 @@
         </div>
 
         <!-- IDENTITY INTRO -->
-        <div class="identityIntro">
-            <p class="identityIntroMain">AT <span class="ascent">THE ASCENT</span>, YOUR TAG IS MORE THAN A NAME BADGE. IT IS YOUR CODE.</p>
-
-            <p class="identityIntroMain">THIS HALLOWEEN, WE’RE TAKING OVER THE CINEMA FOR A NIGHT OF MYSTERY, IDENTITY, AND ELEVATED SOUND.</p>
-            <p class="identityIntroSub">Your tag tells others how you would like to engage throughout the night.<br>For one night, your name won't matter, your code will.</p>
-            <p class="identityIntroCall">REQUEST ACCESS TO SPOOKY ASCENT OR SECURE A SCREAMATHON TICKET FOR BOTH EXPERIENCES.</p>
+        <div class="identityIntro fade-up">
+            <p class="identityIntroMain">AT <span class="ascent">THE ASCENT</span>, YOUR IDENTITY IS MORE THAN A NAME. IT IS YOUR CODE.</p>
+            <p class="identityIntroMain">THIS DECEMBER, WE’RE TAKING THINGS TO HIGHER GROUND.</p>
+            <p class="identityIntroMain">CHAPTER IV IS A NEW EXPRESSION OF THE ASCENT EXPERIENCE — A SPACE WHERE IDENTITIES MEET, CONNECTIONS HAPPEN, AND SOUND BRINGS EVERYONE TOGETHER.</p>
+            <p class="identityIntroMain">ONE SPACE. MANY IDENTITIES. ELEVATED SOUND.</p>
+            <p class="identityIntroSub">EXPECT CAREFULLY CURATED MUSIC, UNEXPECTED CONNECTIONS, AND AN ATMOSPHERE THAT TAKES YOU BEYOND THE ORDINARY.</p>
+            <p class="identityIntroSub">COME READY TO PLAY. DON’T BE SHY. LET THE NIGHT UNFOLD.</p>
+            <p class="identityIntroMain">A NEW CHAPTER. FREQUENCY FOUND.</p>
+            <p class="identityIntroCall">REQUEST ACCESS TO HIGHER GROUND.</p>
+            <p class="identityIntroMain">LAGOS, PREPARE TO <span class="ascent">ASCEND</span>.</p>
         </div>
 
         <!-- TICKETS SECTION -->
-        <div class="ticketsSection">
+        <div class="ticketsSection" id="ticketsSection">
+            
+            <!-- STICKY GRAFFITI LAYER -->
+            <div class="graffiti-layer">
+                <svg class="graffiti-symbol g-skull-1" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm-3 9c-.83 0-1.5-.67-1.5-1.5S8.17 8 9 8s1.5.67 1.5 1.5S9.83 11 9 11zm6 0c-.83 0-1.5-.67-1.5-1.5S14.17 8 15 8s1.5.67 1.5 1.5S15.83 11 15 11zm-3 2c-.83 0-1.5-.67-1.5-1.5S11.17 10 12 10s1.5.67 1.5 1.5S12.83 13 12 13z"/></svg>
+                <svg class="graffiti-symbol g-lightning-1" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                <svg class="graffiti-symbol g-eye-1" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <svg class="graffiti-symbol g-star-1" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg class="graffiti-symbol g-star-2" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg class="graffiti-symbol g-sword-1" viewBox="0 0 24 24"><path d="M6.92 5H5l9 9 1-.94L6.92 5zm6.35 6.35l2.83 2.83L17 15l3 3-1.41 1.41L16 17l-1.83-1.83-2.83-2.83 1.93-1.93zM4 18l2-2 2 2-2 2-2-2z"/></svg>
+                <svg class="graffiti-symbol g-question-1" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>
+                <svg class="graffiti-symbol g-snake-1" viewBox="0 0 24 24"><path d="M19.5 3c-1.93 0-3.5 1.57-3.5 3.5 0 1.25.65 2.34 1.63 2.98C15.76 10.34 14 12.55 14 15c0 3.86 3.13 7 7 7v-2c-2.76 0-5-2.24-5-5 0-2.26 1.77-4.11 4-4.44V9.5c-1.93 0-3.5-1.57-3.5-3.5S17.57 2.5 19.5 2.5V3zm-15 2C2.57 5 1 6.57 1 8.5c0 1.25.65 2.34 1.63 2.98C4.24 12.34 6 14.55 6 17c0 3.86-3.13 7-7 7v-2c2.76 0 5-2.24 5-5 0-2.26-1.77-4.11-4-4.44V11.5C1.93 11.5 3.5 9.93 3.5 8S1.57 6.5 1.5 6.5V6C3.43 6 5 7.57 5 9.5c0 1.25-.65 2.34-1.63 2.98C4.24 13.34 6 15.55 6 18c0 3.86-3.13 7-7 7v-2c2.76 0 5-2.24 5-5 0-2.26-1.77-4.11-4-4.44V12.5C1.93 12.5 3.5 10.93 3.5 9S1.57 7.5 1.5 7.5V7c1.93 0 3.5 1.57 3.5 3.5 0 1.25-.65 2.34-1.63 2.98C4.24 14.34 6 16.55 6 19c0 3.86-3.13 7-7 7v-2c2.76 0 5-2.24 5-5 0-2.26-1.77-4.11-4-4.44V13.5C1.93 13.5 3.5 11.93 3.5 10S1.57 8.5 1.5 8.5V8c1.93 0 3.5 1.57 3.5 3.5z"/></svg>
+                <svg class="graffiti-symbol g-crown-1" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+                <svg class="graffiti-symbol g-diamond-1" viewBox="0 0 24 24"><path d="M12 2L2 12l10 10 10-10L12 2zm0 18l-6-6 6-6 6 6-6 6z"/></svg>
+                <svg class="graffiti-symbol g-cross-1" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7V2z"/></svg>
+                <svg class="graffiti-symbol g-lightning-2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+
             <div class="identityContainer">
-                <div class="identity">
-                    <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1791886213/The_Explorer_jx1wlz.jpg" alt="">
-                    <p>The Explorer</p>
+                <div class="identity explorer fade-up">
+                    <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1797251527/explorer_ujnmli.png" alt="The Explorer">
                 </div>
-                <div class="identity">
-                    <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1791886215/The_Observer_t1fs3l.jpg" alt="">
-                    <p>The Observer</p>
+                <div class="identity observer fade-up">
+                    <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1797251522/observer_y0wy8z.png" alt="The Observer">
                 </div>
-                <div class="identity">
-                    <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1791886213/The_Enigma_tkuash.jpg" alt="">
-                    <p>The Enigma</p>
+                <div class="identity enigma fade-up">
+                    <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1797251504/enigma_hbt3cq.png" alt="The Enigma">
                 </div>
-                <div class="identity">
-                    <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1791886213/The_connector_p2otij.jpg" alt="">
-                    <p>The Connector</p>
+                <div class="identity connector fade-up">
+                    <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1797251521/connector_zhbums.png" alt="The Connector">
                 </div>
-                <div class="identity">
-                    <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1791886216/The_Unavailable_kuwavh.jpg" alt="">
-                    <p>The Unavailable</p>
+                <div class="identity unavailable fade-up">
+                    <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1797251535/unavailable_mgpzgr.png" alt="The Unavailable">
                 </div>
-                <div class="identity">
-                    <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1791886213/The_Baddie_zozdxk.png" alt="">
-                    <p>The Baddie</p>
+                <div class="identity baddie fade-up">
+                    <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1797251507/baddie_do9iz3.png" alt="The Baddie">
                 </div>
-                <div class="identity">
-                    <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1791886215/The_Nonchalant_jqvpbl.png" alt="">
-                    <p>The Nonchalant</p>
+                <div class="identity nonchalant fade-up">
+                    <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1797251540/nonchalant_xx4xnd.png" alt="The Nonchalant">
                 </div>
-                <div class="identity">
-                    <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1791886214/The_Muse_ytq7mk.png" alt="">
-                    <p>The Muse</p>
+                <div class="identity muse fade-up">
+                    <img src="https://res.cloudinary.com/dat67gcxl/image/upload/v1797251531/muse_k8m7uc.png" alt="The Muse">
                 </div>
             </div>
 
-            <div class="identityOutro">
-                <p class="identityOutroHeading">This Halloween, Choose Your Experience.</p>
-
-                <div class="experienceBlock">
-                    <p class="experienceTitle ascentTitle">Spooky Ascent <span class="experienceBadge">RSVP</span></p>
-                    <p class="experienceDesc">The party takeover. Step into a night of identities, connection, and elevated sound.</p>
-                </div>
-
-                <div class="experienceDivider"></div>
-
-                <div class="experienceBlock">
-                    <p class="experienceTitle screamathonTitle">Screamathon <span class="experienceBadge screamathonBadge">Paid Ticket</span></p>
-                    <p class="experienceDesc">The cinema experience. A horror movie screening before stepping into the Spooky Ascent party. Your movie ticket includes access to both experiences.</p>
-                </div>
-
-                <p class="identityOutroClosing">One night. Two experiences.</p>
+            <div class="identityOutro fade-up">
+                <p class="identityOutroHeading">EXPECT A NIGHT OF GREAT MUSIC, PLAYFUL INTERACTIONS, SURPRISES AND UNEXPECTED MOMENTS.</p>
+                <p class="experienceDesc">FROM THE DANCE FLOOR TO THE LITTLE MOMENTS IN BETWEEN, THERE’S ALWAYS SOMETHING TO GET INTO. COME READY TO PLAY, LET LOOSE AND MAKE THE MOST OF EVERY MOMENT.</p>
+                <p class="experienceDesc">HOW YOU CHOOSE TO EXPERIENCE THE NIGHT IS UP TO YOU.</p>
+                <p class="identityOutroClosing">CHOOSE YOUR CODE WISELY.</p>
             </div>
 
-            <div class="access">
-                <a href="https://luma.com/f56u4c5a"
-                   id="granted"
-                   target="_blank"
-                   rel="noopener noreferrer">
+
+            <div class="access fade-up">
+                <a href="https://luma.com/qdg5u7tv" id="granted" target="_blank" rel="noopener noreferrer">
                     GET ASCENT ACCESS <i class="fa-solid fa-arrow-right-to-bracket"></i>
                 </a>
 
-                <button id="movieTickets" onclick="document.getElementById('ticketEmbed').scrollIntoView({behavior: 'smooth'})">
-                Get Movie Tickets <i class="fa-solid fa-film"></i>
-                </button>
-            </div>
-            
-            <!-- TICKET EMBED -->
-            <div class="ticketEmbedWrapper" id="ticketEmbed">
-                <div class="ticketEmbedHeader">
-                    <p class="ticketEmbedTitle">Screamathon <span class="ticketEmbedBadge">Secure Your Ticket</span></p>
-                    <p class="ticketEmbedSub">One ticket. Two experiences. The screening and the party.</p>
-                </div>
-                <div class="ticketEmbedBody">
-                    <div data-aftr-embed="ZXuHBLM_w6D8_00SdNvUPg"></div>
-                    <script async src="https://aftrhrs.ng/embed.js"></script>
-                </div>
+                <a href="https://www.instagram.com/ascent.the?gwpx=c3E3M3BkOW5ycGF0" class="instagramLink" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
             </div>
 
-        </div>
-
-        <div class="social">
-            <a href="https://www.instagram.com/ascent.the?igsh=b2tidDcxbm43Mndn&utm_source=qr" target="_blank" class="instagram">
-                <i class="fa-brands fa-instagram"></i>
-            </a>
-        </div>
+        </div><!-- end .ticketsSection -->
 
     </div><!-- end .home -->
 

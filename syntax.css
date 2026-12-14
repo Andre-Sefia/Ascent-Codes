@@ -9,880 +9,395 @@
 body {
     color: rgba(255, 255, 255, 0.712);
     background-color: black;
+    overflow-x: clip;
 }
 
-/* TAP TO ENTER */
+/* ── TAP TO ENTER ── */
 .tapToEnter {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    background-color: black;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 99999;
-    cursor: pointer;
+    position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+    background-color: black; display: flex; align-items: center; justify-content: center;
+    z-index: 99999; cursor: pointer;
 }
-
 .tapToEnter p {
-    text-align: center;
-    letter-spacing: 3px;
-    font-size: 10px;
-    font-family: system-ui, sans-serif;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.6);
-    text-shadow: 0 0 3px rgb(255, 255, 255);
+    text-align: center; letter-spacing: 3px; font-size: 10px;
+    font-family: system-ui, sans-serif; text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6); text-shadow: 0 0 3px rgb(255, 255, 255);
     animation: text 3s ease-in-out infinite;
 }
 
 /* ── LOADING STAGES ── */
-/* FIX 1: display:none by default, JS sets to flex when needed */
 .loadingStage {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    background-color: black;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-    opacity: 1;
-    overflow: hidden;
+    position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+    background-color: black; display: none; align-items: center; justify-content: center;
+    z-index: 9999; opacity: 1; overflow: hidden;
+    transition: opacity 1.5s ease-in-out;
 }
-
-#loadingStage2 .loadingVideo {
-    position: absolute;
-    top: 25%;
-    left: 25%;
-    width: 50%;
-    height: 50%;
-    object-fit: contain;
-    display: block;
+/* ── CHAPTER IV (flickered by script.js) ── */
+.chapterWrap {
+    position: absolute; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
 }
-
-/* FIX 1: stage 1 video must also be absolute to fill the stage */
-#loadingStage1 .loadingVideo {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-}
-
-/* For stage 2 the video sits behind the overlay */
-.loadingBg {
-    z-index: 1;
-}
-
-
-/* Foreground overlay containing the spinner */
-.loadingOverlay {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* CHAPTER II TEXT */
-.shadow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.load {
-    display: none;
-}
-
-span {
-    position: static;
-    text-align: center;
-    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
-    letter-spacing: 10px;
-    font-size: 11px;
-    font-family: 'Cinzel', serif;
-    font-weight: 400;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.85);
-    animation: text 3s ease-in-out infinite;
-}
-
-@keyframes text {
-    50% { color: rgba(255, 255, 255, 0.1); }
-}
-
-/* ── FRONT PAGE ── */
-.home {
-    display: none;
+.chapter-image {
+    height: 80px; /* font-like size */
+    width: auto;
     opacity: 0;
+    filter: drop-shadow(0 0 8px rgba(0, 255, 65, 0.6)); /* Soft neon glow */
 }
 
-.home.fade-in {
-    display: block;
-    animation: fadeIn 1s ease forwards;
+/* Close into itself: hold, squash to a line, pinch to a dot, vanish */
+.chapterWrap.closing {
+    animation: closeIn 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes closeIn {
+    0%   { transform: scale(1, 1);        opacity: 1; filter: brightness(1); }
+    20%  { transform: scale(1, 1);        opacity: 1; filter: brightness(1); }
+    58%  { transform: scale(1, 0.015);    opacity: 1; filter: brightness(2.5); }
+    88%  { transform: scale(0.01, 0.015); opacity: 1; filter: brightness(3); }
+    100% { transform: scale(0, 0);        opacity: 0; filter: brightness(3); }
 }
 
-@keyframes fadeIn {
-    0% { opacity: 0; }
-    100% { opacity: 1; }
+/* ── ASCENDING LOADER: a slim vertical light trail with a soft glow that rises ── */
+.ascendLoader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    animation: loaderIn 1.4s ease-out both;
+}
+@keyframes loaderIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+
+/* The line: 2px wide, 130px tall. A bright band lives inside the gradient
+   and its position animates so the light appears to climb from bottom to top. */
+.ascentLine {
+    position: relative;
+    width: 2px;
+    height: 130px;
+    background: linear-gradient(
+        to bottom,
+        rgba(57, 255, 20, 0.04) 0%,
+        rgba(57, 255, 20, 0.04) 40%,
+        rgba(57, 255, 20, 0.75) 47%,
+        rgba(200, 255, 180, 1) 50%,
+        rgba(57, 255, 20, 0.75) 53%,
+        rgba(57, 255, 20, 0.04) 60%,
+        rgba(57, 255, 20, 0.04) 100%
+    );
+    background-size: 100% 200%;
+    background-repeat: no-repeat;
+    animation: ascendGlow 2.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 5px rgba(57, 255, 20, 0.7));
 }
 
+@keyframes ascendGlow {
+    0%   { background-position: 0% 0%; }
+    100% { background-position: 0% 100%; }
+}
+
+/* same font as the "Request access" line, with a breathing white glow */
+.ascendText {
+    font-family: system-ui, sans-serif; font-size: 10px; font-weight: 400;
+    letter-spacing: 3px; padding-left: 3px; /* balances trailing letter-spacing */
+    text-transform: uppercase; color: #fff;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.8), 0 0 16px rgba(255, 255, 255, 0.45), 0 0 32px rgba(255, 255, 255, 0.25);
+    animation: textGlow 3s ease-in-out infinite;
+}
+@keyframes textGlow {
+    0%, 100% { text-shadow: 0 0 5px rgba(255, 255, 255, 0.6), 0 0 14px rgba(255, 255, 255, 0.35), 0 0 28px rgba(255, 255, 255, 0.18); }
+    50%      { text-shadow: 0 0 8px rgba(255, 255, 255, 1),   0 0 20px rgba(255, 255, 255, 0.6),  0 0 40px rgba(255, 255, 255, 0.35); }
+}
+
+/* ── HOME PAGE REVEAL & SCROLL ANIMATIONS ── */
+.home { 
+    display: none; 
+    opacity: 0; 
+    transition: opacity 1.5s ease-in-out;
+}
+.home.fade-in { 
+    display: block; 
+    opacity: 1; 
+}
+
+.fade-up { opacity: 0; }
+.fade-up.visible {
+    opacity: 1;
+    animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.identity.fade-up:nth-child(1) { animation-delay: 0.1s; }
+.identity.fade-up:nth-child(2) { animation-delay: 0.2s; }
+.identity.fade-up:nth-child(3) { animation-delay: 0.3s; }
+.identity.fade-up:nth-child(4) { animation-delay: 0.4s; }
+.identity.fade-up:nth-child(5) { animation-delay: 0.1s; }
+.identity.fade-up:nth-child(6) { animation-delay: 0.2s; }
+.identity.fade-up:nth-child(7) { animation-delay: 0.3s; }
+.identity.fade-up:nth-child(8) { animation-delay: 0.4s; }
+
+/* ── COVER HERO ── */
 .cover {
-    height: 100vh;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    position: relative;
+    height: 100dvh; width: 100%; display: flex; flex-direction: column;
+    justify-content: flex-end; align-items: center; position: relative;
     border-bottom: 3px solid rgba(25, 73, 40, 0.5);
+    padding-bottom: 6vh;
+    overflow: hidden; background: #000;
 }
-
-.backgroundClip {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.heroBg {
+    position: absolute; top: 0; left: 0; z-index: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
 }
-
-.backgroundClipMobile {
-    display: none;
-}
-
-/* ── HERO LOGO FLIP CARD ── */
-/* FIX 2: remove black background so card looks like a real card */
-.logo {
-    height: 95dvh;
-    width: 25%;
-    border-radius: 5px;
-    perspective: 1200px;
-    position: relative;
-    margin-top: 5px;
-}
-
-/* .logo:hover {
-    transition: 0.25s;
-    box-shadow: 0 0 10px rgba(90, 90, 90, 0.4);
-} */
-
-.cardFlip {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    transform-style: preserve-3d;
-    transition: transform 1.2s cubic-bezier(0.45, 0, 0.2, 1);
-    border-radius: 15px;
-}
-
-.cardFlip.flipped {
-    transform: rotateY(180deg);
-}
-
-.cardFace {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    border-radius: 15px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: transparent;
-}
-
-.cardFace img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 25px;
-    display: block;
-}
-
-.cardBack {
-    transform: rotateY(180deg);
-}
-
 .scroll {
-    margin-top: 5%;
+    position: absolute; bottom: 3vh; left: 0; right: 0; width: max-content; margin: 0 auto; z-index: 1;
     text-align: center;
-    text-shadow: 0 0 5px rgb(255, 255, 255);
-    letter-spacing: 3px;
-    font-size: 10px;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.829);
-    animation: bounce 1.5s ease-in-out infinite;
+    text-shadow: 0 0 5px rgb(255, 255, 255), 0 0 8px rgba(0, 0, 0, 0.9);
+    letter-spacing: 3px; font-size: 10px; font-family: system-ui, sans-serif;
+    text-transform: uppercase; color: rgba(255, 255, 255, 0.829); animation: bounce 1.5s ease-in-out infinite;
 }
+@keyframes bounce { 100% { transform: translateY(-20px); } }
 
-@keyframes bounce {
-    100% { transform: translateY(-20px); }
-}
-
-/* ── IDENTITY INTRO (pure black) ── */
+/* ── IDENTITY INTRO ── */
 .identityIntro {
-    width: 60%;
-    margin: 6% auto 4% auto;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    border-left: 1px solid rgba(255, 255, 255, 0.15);
-    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    width: 60%; margin: 6% auto 4% auto; text-align: center;
+    display: flex; flex-direction: column; gap: 20px;
+    border-left: 1px solid rgba(255, 255, 255, 0.15); border-right: 1px solid rgba(255, 255, 255, 0.15);
     padding: 4% 5%;
 }
-
 .identityIntroMain {
-    font-family: system-ui, sans-serif;
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.9);
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
-    line-height: 2;
+    font-family: system-ui, sans-serif; font-size: 13px; letter-spacing: 3px;
+    text-transform: uppercase; color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); line-height: 2;
 }
-.ascent{
-    color: rgba(58, 143, 58, 0.9);
-    text-shadow: 0 0 8px rgba(58, 143, 58, 0.5);
-}
-
+.ascent { color: rgba(58, 143, 58, 0.9); text-shadow: 0 0 8px rgba(58, 143, 58, 0.5); }
 .identityIntroSub {
-    font-family: system-ui, sans-serif;
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.45);
-    line-height: 2.2;
+    font-family: system-ui, sans-serif; font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(255, 255, 255, 0.45); line-height: 2.2;
 }
-
 .identityIntroCall {
-    font-family: system-ui, sans-serif;
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: rgba(58, 143, 58, 0.9);
-    text-shadow: 0 0 8px rgba(58, 143, 58, 0.5);
-    line-height: 2;
-    animation: text 3s ease-in-out infinite;
+    font-family: system-ui, sans-serif; font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; color: rgba(58, 143, 58, 0.9);
+    text-shadow: 0 0 8px rgba(58, 143, 58, 0.5); line-height: 2; animation: text 3s ease-in-out infinite;
 }
 
-/* ── TICKETS SECTION ── */
-/* FIX 3: extend background full width to footer */
+/* ── TICKETS SECTION & BACKGROUND ── */
 .ticketsSection {
-    position: relative;
-    width: 100%;
-    background-image: url('https://res.cloudinary.com/dat67gcxl/image/upload/v1791886211/pexels-apasaric-3122779_iiwzd8.jpg');
-    background-size: cover;
-    background-position: center top;
-    background-repeat: no-repeat;
-    background-color: black;
-    padding-bottom: 5%;
+    position: relative; width: 100%; z-index: 2;
+    background-image: url('https://res.cloudinary.com/dat67gcxl/image/upload/v1797251507/bg_gy1dql.jpg');
+    background-size: cover; background-position: center top; background-attachment: fixed;
+    background-repeat: no-repeat; background-color: black; padding: 5% 0;
 }
-
 .ticketsSection::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 260px;
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 260px;
     background: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0) 100%);
-    pointer-events: none;
-    z-index: 0;
+    pointer-events: none; z-index: 0;
 }
 
-/* Ensure all children sit above the gradient overlay */
-.ticketsSection > * {
-    position: relative;
-    z-index: 1;
+/* ── STICKY GRAFFITI LAYER ── */
+.graffiti-layer {
+    position: sticky; top: 0; left: 0; width: 100%; height: 100vh;
+    margin-bottom: -100vh; pointer-events: none; z-index: 1; overflow: hidden;
+}
+.graffiti-symbol {
+    position: absolute; width: 80px; height: 80px;
+    fill: rgba(255, 255, 255, 0.15); 
+    transition: all 0.4s ease; filter: drop-shadow(0 0 0 transparent);
 }
 
-/* ── IDENTITIES ── */
+/* Scatter Positions */
+.g-skull-1 { top: 15%; left: 5%; width: 120px; height: 120px; transform: rotate(-15deg); }
+.g-lightning-1 { top: 25%; right: 10%; width: 100px; height: 100px; transform: rotate(25deg); }
+.g-eye-1 { top: 60%; left: 8%; width: 130px; height: 130px; transform: rotate(10deg); }
+.g-star-1 { top: 70%; right: 5%; width: 150px; height: 150px; transform: rotate(45deg); }
+.g-star-2 { top: 35%; left: 45%; width: 60px; height: 60px; transform: rotate(-20deg); }
+.g-sword-1 { top: 75%; left: 25%; width: 90px; height: 90px; transform: rotate(-45deg); }
+.g-question-1 { top: 10%; left: 45%; width: 70px; height: 70px; transform: rotate(15deg); }
+.g-snake-1 { top: 85%; right: 25%; width: 110px; height: 110px; transform: rotate(-10deg); }
+.g-crown-1 { top: 40%; right: 20%; width: 100px; height: 100px; transform: rotate(15deg); }
+.g-diamond-1 { top: 85%; left: 10%; width: 80px; height: 80px; transform: rotate(30deg); }
+.g-cross-1 { top: 55%; right: 40%; width: 60px; height: 60px; transform: rotate(-10deg); }
+.g-lightning-2 { top: 20%; right: 40%; width: 70px; height: 70px; transform: rotate(-35deg); }
+
+/* ── HOVER & CENTER COLORS ── */
+.ticketsSection:has(.identity.connector:hover) .graffiti-symbol,
+.ticketsSection[data-active-id="connector"] .graffiti-symbol { fill: #00a8ff; filter: drop-shadow(0 0 15px #00a8ff); }
+
+.ticketsSection:has(.identity.explorer:hover) .graffiti-symbol,
+.ticketsSection[data-active-id="explorer"] .graffiti-symbol { fill: #3a8f3a; filter: drop-shadow(0 0 15px #3a8f3a); }
+
+.ticketsSection:has(.identity.muse:hover) .graffiti-symbol,
+.ticketsSection[data-active-id="muse"] .graffiti-symbol { fill: #ec8fe0; filter: drop-shadow(0 0 15px #ec8fe0); }
+
+.ticketsSection:has(.identity.baddie:hover) .graffiti-symbol,
+.ticketsSection[data-active-id="baddie"] .graffiti-symbol { fill: #ff003c; filter: drop-shadow(0 0 15px #ff003c); }
+
+.ticketsSection:has(.identity.enigma:hover) .graffiti-symbol,
+.ticketsSection[data-active-id="enigma"] .graffiti-symbol { fill: #b852cc; filter: drop-shadow(0 0 15px #b852cc); }
+
+.ticketsSection:has(.identity.observer:hover) .graffiti-symbol,
+.ticketsSection[data-active-id="observer"] .graffiti-symbol { fill: #d39052; filter: drop-shadow(0 0 15px #d39052); }
+
+.ticketsSection:has(.identity.unavailable:hover) .graffiti-symbol,
+.ticketsSection[data-active-id="unavailable"] .graffiti-symbol { fill: #e7dc3b; filter: drop-shadow(0 0 15px #e7dc3b); }
+
+.ticketsSection:has(.identity.nonchalant:hover) .graffiti-symbol,
+.ticketsSection[data-active-id="nonchalant"] .graffiti-symbol { fill: #ffffff; filter: drop-shadow(0 0 15px #ffffff); }
+
+/* ── IDENTITY GRID & CARDS ── */
 .identityContainer {
-    height: 95vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
+    position: relative; z-index: 5;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+    margin: 0 5%; padding: 5% 0;
 }
 
 .identity {
-    width: 20%;
-    height: 45%;
-    margin: 3% 1.5%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-evenly;
-    text-align: center;
-    text-shadow: 0 0 5px white;
-    letter-spacing: 3px;
-    font-size: 10px;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    text-transform: uppercase;
-    border-radius: 7px;
-    color: white;
-    background-color: #000;
+    position: relative; width: 100%; margin: 0; margin-bottom: 4%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border-radius: 20px; background-color: transparent; 
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    overflow: hidden; background: rgba(8, 8, 8, 0.089);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
 
-.identity:hover {
-    transform: scale(1.05);
-    transition: 0.3s;
-}
+.identity:hover { transform: translateY(-10px) scale(1.02); }
 
 .identity img {
-    width: 100%;
-    height: 85%;
+    width: 100%; height: auto; display: block; border-radius: 18px; 
 }
 
-.identity:first-child  { box-shadow: 0 0 5px rgba(109, 212, 109, 0.774); }
-.identity:nth-child(2) { box-shadow: 0 0 5px rgba(211, 144, 82, 0.774); }
-.identity:nth-child(3) { box-shadow: 0 0 5px rgba(184, 82, 204, 0.774); }
-.identity:nth-child(4) { box-shadow: 0 0 5px rgba(84, 131, 219, 0.774); }
-.identity:nth-child(5) { box-shadow: 0 0 5px rgba(231, 220, 59, 0.842); }
-.identity:nth-child(6) { box-shadow: 0 0 5px rgb(255, 0, 0); }
-.identity:nth-child(7) { box-shadow: 0 0 5px rgb(255, 255, 255); }
-.identity:nth-child(8) { box-shadow: 0 0 5px rgb(236, 143, 224); }
+/* ── INDIVIDUAL GLOWING BORDERS ── */
+.identity.connector:hover,
+.ticketsSection[data-active-id="connector"] .identity.connector { 
+    box-shadow: 0 0 30px rgba(0, 168, 255, 0.8); border-color: #00a8ff; 
+}
+.identity.explorer:hover,
+.ticketsSection[data-active-id="explorer"] .identity.explorer { 
+    box-shadow: 0 0 30px rgba(58, 143, 58, 0.8); border-color: #3a8f3a; 
+}
+.identity.muse:hover,
+.ticketsSection[data-active-id="muse"] .identity.muse { 
+    box-shadow: 0 0 30px rgba(236, 143, 224, 0.8); border-color: #ec8fe0; 
+}
+.identity.baddie:hover,
+.ticketsSection[data-active-id="baddie"] .identity.baddie { 
+    box-shadow: 0 0 30px rgba(255, 0, 60, 0.8); border-color: #ff003c; 
+}
+.identity.enigma:hover,
+.ticketsSection[data-active-id="enigma"] .identity.enigma { 
+    box-shadow: 0 0 30px rgba(184, 82, 204, 0.8); border-color: #b852cc; 
+}
+.identity.observer:hover,
+.ticketsSection[data-active-id="observer"] .identity.observer { 
+    box-shadow: 0 0 30px rgba(211, 144, 82, 0.8); border-color: #d39052; 
+}
+.identity.unavailable:hover,
+.ticketsSection[data-active-id="unavailable"] .identity.unavailable { 
+    box-shadow: 0 0 30px rgba(231, 220, 59, 0.8); border-color: #e7dc3b; 
+}
+.identity.nonchalant:hover,
+.ticketsSection[data-active-id="nonchalant"] .identity.nonchalant { 
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.8); border-color: #ffffff; 
+}
 
 /* ── IDENTITY OUTRO ── */
 .identityOutro {
-    width: 55%;
-    margin: 8% auto;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-    padding: 5% 6%;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-     text-shadow: 0 0 12px rgba(255, 255, 255, 0.8), 0 0 25px rgba(255, 255, 255, 0.4);
+    position: relative; z-index: 5; width: 55%; margin: 8% auto 4% auto; text-align: center;
+    display: flex; flex-direction: column; gap: 25px; padding: 5% 6%; border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(10, 10, 10, 0.6);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); text-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
 }
-.identityOutroHeading {
-    font-family: 'Cinzel', serif;
-    font-size: 13px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.95);
-    text-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
-    line-height: 2;
-}
-
-.experienceBlock {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
+.identityOutroHeading { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: rgba(255, 255, 255, 0.95); line-height: 2; }
+.experienceBlock { display: flex; flex-direction: column; gap: 10px; }
 .experienceTitle {
-    font-family: system-ui, sans-serif;
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.9);
-    text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
+    font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9); display: flex; align-items: center; justify-content: center; gap: 10px;
 }
-
-.screamathonTitle {
-    color: rgba(155, 50, 70, 0.95);
-    text-shadow: 0 0 8px rgba(155, 50, 70, 0.4);
-}
-
+.screamathonTitle { color: rgba(155, 50, 70, 0.95); text-shadow: 0 0 12px rgba(155, 50, 70, 0.9); }
+.ascentTitle { color: rgba(58, 143, 58, 0.9); }    
 .experienceBadge {
-    font-size: 8px;
-    letter-spacing: 2px;
-    padding: 3px 8px;
-    border-radius: 2px;
-    background-color: rgba(58, 143, 58, 0.2);
-    border: 1px solid rgba(58, 143, 58, 0.5);
-    color: rgba(58, 143, 58, 0.9);
-    text-transform: uppercase;
+    font-size: 8px; letter-spacing: 2px; padding: 3px 8px; border-radius: 2px;
+    background-color: rgba(58, 143, 58, 0.2); border: 1px solid rgba(58, 143, 58, 0.5); color: rgba(58, 143, 58, 0.9);
 }
+.screamathonBadge { background-color: rgba(155, 50, 70, 0.2); border: 1px solid rgba(155, 50, 70, 0.5); color: rgba(155, 50, 70, 0.9); }
+.experienceDesc { font-family: system-ui, sans-serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); line-height: 2.2; }
+.experienceDivider { width: 30%; height: 1px; background: rgba(255, 255, 255, 0.08); margin: 0 auto; }
+.identityOutroClosing { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 6px; text-transform: uppercase; color: #a3213f; text-shadow: 0 0 14px rgba(163, 33, 63, 0.85); font-style: italic; }
 
-.screamathonBadge {
-    background-color: rgba(155, 50, 70, 0.2);
-    border: 1px solid rgba(155, 50, 70, 0.5);
-    color: rgba(155, 50, 70, 0.9);
-}
-
-.screamathonTitle {
-    text-shadow: 0 0 12px rgba(155, 50, 70, 0.9), 0 0 25px rgba(155, 50, 70, 0.5);
-    }
-
-.ascentTitle{
-    color: rgba(58, 143, 58, 0.9);
-}    
-
-.experienceDesc {
-    font-family: system-ui, sans-serif;
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.45);
-    line-height: 2.2;
-}
-
-.experienceDivider {
-    width: 30%;
-    height: 1px;
-    background: rgba(255, 255, 255, 0.08);
-    margin: 0 auto;
-}
-
-.identityOutroClosing {
-    font-family: 'Cinzel', serif;
-    font-size: 11px;
-    letter-spacing: 6px;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.6);
-    text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
-    font-style: italic;
-}
-
-/* ── WHATSAPP ACCESS BUTTON ── */
+/* ── GET ACCESS BUTTON ── */
 .access {
-    height: 15vh;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    position: relative; z-index: 5; min-height: 15vh; width: 100%; gap: 28px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin-bottom: 5%;
 }
+.access #granted {
+    display: inline-flex; align-items: center; gap: 8px; color: white; text-align: center;
+    letter-spacing: 3px; font-size: 11px; font-family: system-ui, sans-serif;
+    text-transform: uppercase; text-decoration: none; background-color: rgba(37, 211, 102, 0.85);
+    box-shadow: 0 0 10px rgba(37, 211, 102, 0.55); padding: 1.5% 3%; border-radius: 3px;
+    transition: all 0.2s ease;
+}
+.access #granted:hover { transform: scale(1.05); background-color: rgba(37, 211, 102, 1); box-shadow: 0 0 20px rgba(37, 211, 102, 0.8); }
 
-.access a, #movieTickets {
+/* ── INSTAGRAM ICON (brand gradient) ── */
+.instagramLink {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    color: white;
-    text-align: center;
-    text-shadow: 0 0 2.5px rgba(0, 0, 0, 0.6);
-    letter-spacing: 3px;
-    font-size: 10px;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    text-transform: uppercase;
+    justify-content: center;
+    font-size: 26px;
     text-decoration: none;
-    background-color: rgba(37, 211, 102, 0.85);
-    box-shadow: 0 0 10px rgba(37, 211, 102, 0.55);
-    padding: 1% 2%;
-    border-radius: 3px;
+    background: linear-gradient(45deg,
+        #f09433 0%,
+        #e6683c 25%,
+        #dc2743 50%,
+        #cc2366 75%,
+        #bc1888 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+.instagramLink i {
+    background: inherit;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+.instagramLink:hover {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 8px rgba(220, 39, 67, 0.75))
+            drop-shadow(0 0 14px rgba(240, 148, 51, 0.55));
 }
 
-.access a i {
-    font-size: 14px;
-    text-shadow: 0 0 2.5px rgba(0, 0, 0, 0.6);
-}
+/* Readable body copy inside the outro box */
+.identityOutro .experienceDesc { font-size: 10px; color: rgba(255, 255, 255, 0.7); }
 
-.access a:hover {
-    transform: scale(0.99);
-    transition: 0.15s;
-    background-color: rgba(37, 211, 102, 1);
-}
-
-.whatsapp-notice {
-    color: #a1a1aa;
-    font-size: 0.825rem;
-    font-style: italic;
-    margin-top: 15px;
-    max-width: 320px;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.4;
-    text-align: center;
-}
-#movieTickets {
-    background-color: rgba(155, 50, 70, 0.9);
-    box-shadow: 0 0 10px rgba(155, 50, 70, 0.55);
-    color: white;
-    text-shadow: 0 0 2.5px rgba(0, 0, 0, 0.6);
-    margin-top: 12px;
-    cursor: pointer;
-}
-
-#movieTickets:hover {
-    background-color: rgba(155, 50, 70, 1);
-    transform: scale(0.99);
-    transition: 0.15s;
-}
-
-/* ── TICKET EMBED ── */
-.ticketEmbedWrapper {
-    width: 55%;
-    margin: 4% auto 6% auto;
-    border-radius: 12px;
-    border: 1px solid rgba(155, 50, 70, 0.25);
-    background: rgba(155, 50, 70, 0.06);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5),
-                0 0 0 1px rgba(180, 130, 30, 0.1) inset;
-    overflow: hidden;
-}
-
-.ticketEmbedHeader {
-    padding: 4% 6% 3% 6%;
-    border-bottom: 1px solid rgba(155, 50, 70, 0.2);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    text-align: center;
-}
-
-.ticketEmbedTitle {
-    font-family: 'Cinzel', serif;
-    font-size: 12px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: rgba(155, 50, 70, 0.95);
-    text-shadow: 0 0 12px rgba(155, 50, 70, 0.6),
-                 0 0 25px rgba(155, 50, 70, 0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-}
-
-.ticketEmbedBadge {
-    font-size: 8px;
-    letter-spacing: 2px;
-    padding: 3px 10px;
-    border-radius: 2px;
-    background-color: rgba(180, 130, 30, 0.15);
-    border: 1px solid rgba(180, 130, 30, 0.5);
-    color: rgba(200, 155, 40, 0.95);
-    text-shadow: 0 0 8px rgba(180, 130, 30, 0.5);
-    font-family: system-ui, sans-serif;
-}
-
-.ticketEmbedSub {
-    font-family: system-ui, sans-serif;
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.45);
-    line-height: 2;
-}
-
-.ticketEmbedBody {
-    padding: 4% 6%;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .ticketEmbedWrapper {
-        width: 88%;
-        margin: 8% auto;
-    }
-
-    .ticketEmbedTitle {
-        font-size: 10px;
-        flex-direction: column;
-        gap: 8px;
-    }
-}
-
+/* ── RESPONSIVE ── */
 @media (max-width: 1024px) and (min-width: 601px) {
-    .ticketEmbedWrapper {
-        width: 75%;
-    }
+    .identityContainer { grid-template-columns: repeat(2, 1fr); gap: 24px; margin: 0 5%; }
+    .access #granted { padding: 3% 6%; }
 }
 
-/* ── SOCIAL ── */
-/* FIX 3: social sits inside ticketsSection so background is inherited */
-.social {
-    width: 100%;
-    height: 10vh;
-    text-align: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding-bottom: 2%;
-    background-image: url('https://res.cloudinary.com/dat67gcxl/image/upload/v1791886211/pexels-apasaric-3122779_iiwzd8.jpg');
-    background-size: cover;
-    background-position: center;
-}
-
-.instagram {
-    color: rgb(182, 93, 145);
-    margin: 1% 1%;
-    font-size: 20px;
-    text-shadow: 0 0 3px rgb(236, 166, 87);
-}
-
-.instagram:hover, .instagram:active {
-    text-shadow: 0 0 3px rgb(60, 58, 189);
-    transition: 0.3s ease;
-}
-
-/* ── TABLET (601px – 1024px) ── */
-@media (max-width: 1024px) and (min-width: 601px) {
-    #loadingStage2 {
-        display: none;
-        align-items: center;
-        justify-content: center;
-    }
-
-    #loadingStage2 .loadingVideo {
-        position: absolute;
-        top: 25%;
-        left: 25%;
-        width: 50%;
-        height: 50%;
-        object-fit: cover;
-    }
-
-    #loadingStage2 .loadingOverlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 2;
-    }
-
-    span {
-        letter-spacing: 6px;
-        font-size: 10px;
-    }
-
-    .logo {
-        width: 55%;
-        height: 70dvh;
-    }
-
-    .backgroundClip {
-        display: none;
-    }
-
-    .backgroundClipMobile {
-        display: block;
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: -1;
-        height: 100%;
-        width: 100%;
-        object-fit: cover;
-    }
-
-    .ticketsSection::before {
-        height: 180px;
-    }
-
-    .identityContainer {
-        height: auto;
-        padding: 5% 0;
-    }
-
-    .identity {
-        width: 40%;
-        height: 35%;
-        margin: 3% 2%;
-    }
-
-    .access {
-        margin: 15% 0;
-    }
-
-    .access a i {
-        font-size: 13px;
-    }
-    #movieTickets {
-    padding: 3% 6%;
-    font-size: 9px;
-}
-
-#movieTickets i {
-    font-size: 12px;
-}
-}
-
-/* ── MOBILE (600px and below) ── */
 @media (max-width: 600px) {
-    #loadingStage2 {
-        display: none;
-        align-items: center;
-        justify-content: center;
-    }
+    .ascendLoader { gap: 24px; }
+    .ascentLine { height: 110px; }
+    .ascendText { font-size: 9px; letter-spacing: 2.5px; padding-left: 2.5px; }
+    .identityIntro { width: 85%; margin: 10% auto; padding: 6% 5%; }
+    .ticketsSection { background-attachment: scroll; }
+    .identityContainer { grid-template-columns: 1fr; gap: 28px; margin: 0 5%; padding: 10% 0; }
+    .identity:hover { transform: scale(1); }
+    .identity:active { transform: scale(1.02); }
+    .identityOutro { width: 88%; margin: 8% auto 15% auto; padding: 6% 5%; }
+    .access #granted { padding: 5% 8%; font-size: 10px; }
 
-    .loadingVideo {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-    }
-
-    #loadingStage2 .loadingOverlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 2;
-    }
-
-    .cover {
-        justify-content: space-evenly;
-    }
-
-    span {
-        letter-spacing: 5px;
-        font-size: 9px;
-    }
-
-    .logo {
-        width: 70%;
-        height: 65dvh;
-    }
-
-
-    .backgroundClip {
-        display: none;
-    }
-
-    .backgroundClipMobile {
-        display: block;
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: -1;
-        height: 100%;
-        width: 100%;
-        object-fit: cover;
-    }
-
-    .scroll {
-        margin-top: 8%;
-        font-size: 9px;
-    }
-
-    .identityIntro {
-        width: 85%;
-        margin: 10% auto 6% auto;
-        padding: 6% 5%;
-    }
-
-    .identityIntroMain {
-        font-size: 11px;
-    }
-
-    .ticketsSection::before {
-        height: 140px;
-    }
-
-    .identityContainer {
-        height: auto;
-        padding: 8% 0;
-    }
-
-
-    .identityOutro {
-    width: 88%;
-    margin: 8% auto;
-    gap: 20px;
-    padding: 6% 5%;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    .graffiti-symbol { width: 40px; height: 40px; }
+    .g-skull-1 { width: 70px; height: 70px; }
+    .g-star-1 { width: 90px; height: 90px; }
 }
-
-    .identityOutroHeading {
-        font-size: 11px;
-        letter-spacing: 3px;
-    }
-
-    .experienceTitle {
-        font-size: 10px;
-        flex-direction: column;
-        gap: 6px;
-    }
-
-    .experienceDesc {
-        font-size: 8px;
-    }
-
-    .identityOutroClosing {
-        font-size: 9px;
-        letter-spacing: 4px;
-    }
-
-    .identity {
-        width: 80%;
-        height: 35%;
-        margin: 4% auto;
-        padding-bottom: 2%;
-    }
-
-    .identity img {
-        margin-bottom: 2%;
-    }
-
-    .identity:hover {
-        transform: scale(1);
-    }
-
-    .identity:active {
-        transform: scale(1.15);
-    }
-
-    .access {
-        margin: 20% 0;
-        height: auto;
-        padding: 10% 0;
-    }
-
-    .access a {
-        padding: 3% 6%;
-        font-size: 9px;
-    }
-
-    .access a i {
-        font-size: 12px;
-    }
-
-#movieTickets {
-    padding: 3% 6%;
-    font-size: 9px;
-}
-
-#movieTickets i {
-    font-size: 12px;
-}
-}
-
-@media (max-width: 370px) {
-    .logo {
-        height: 55%;
-    }
-}
-
-
